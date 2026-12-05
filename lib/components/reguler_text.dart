@@ -7,14 +7,18 @@ class RegulerText extends StatelessWidget {
     this.color,
     this.size,
     this.textAlign,
+    this.maxLines,
     this.weight,
+    this.overflow,
   });
 
   final String text;
   final double? size;
   final Color? color;
   final TextAlign? textAlign;
+  final int? maxLines;
   final FontWeight? weight;
+  final TextOverflow? overflow;
 
   factory RegulerText.semiBold(
     String text, {

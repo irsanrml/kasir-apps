@@ -1,10 +1,22 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tugas5/colors.dart';
+import 'package:tugas5/components/qty_selector.dart';
 import 'package:tugas5/components/reguler_text.dart';
 import 'package:tugas5/components/subtitle_text.dart';
+import 'package:tugas5/model/produk_model.dart';
 
 class KartuProduk extends StatelessWidget {
-  const new({super.key});
+  const new({
+    super.key,
+    this.isProductPage = false,
+    required this.data,
+    this.quantity = 1,
+  });
+
+  final bool isProductPage;
+  final ProdukModel data;
+  final double quantity;
 
   @override
   Widget build(BuildContext context) {
@@ -35,26 +47,19 @@ class KartuProduk extends StatelessWidget {
               ),
             ),
           ),
-          RegulerText(text: 'Organic Potato Organic Potato Organic Potato'),
-          SubtitleText(text: '21.000 / kg'),
-          OutlinedButton(
-            onPressed: () {},
-            style: OutlinedButton.styleFrom(
-              fixedSize: Size(double.infinity, 28),
-              backgroundColor: AppColors.primary,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadiusGeometry.circular(8),
-              ),
-            ),
-            child: Text(
-              'Tambah',
-              style: TextStyle(
-                color: AppColors.white,
-                fontSize: 14,
-                fontWeight: FontWeight(600),
-              ),
-            ),
+          SizedBox(height: 4),
+          RegulerText(
+            text: data.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.start,
           ),
+          SizedBox(height: 2),
+          SubtitleText(
+            text:
+                '${NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0).format(data.price)}/${data.unit}',
+          ),
+          QuantitySelector(),
         ],
       ),
     );

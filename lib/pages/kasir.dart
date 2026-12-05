@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
 import 'package:tugas5/colors.dart';
 import 'package:tugas5/components/kartu_produk.dart';
 import 'package:tugas5/components/reguler_form_input.dart';
 import 'package:tugas5/components/reguler_text.dart';
+import 'package:tugas5/model/produk_model.dart';
 import 'package:tugas5/pages/checkoutpages.dart';
+import 'package:tugas5/pages/product.dart';
+import 'package:tugas5/providers/cart_provider.dart';
 
 class KasirPage extends StatefulWidget {
   const new({super.key});
@@ -17,10 +21,51 @@ class KasirPage extends StatefulWidget {
 class _KasirPageState extends State<KasirPage> {
   final searchController = TextEditingController();
 
+  final List<ProdukModel> products = [
+    ProdukModel(
+      id: 'SKU-001',
+      image: 'https://picsum.org/id/1001158676/800/600.jpg',
+      name: 'Kentang Premium',
+      price: 5000,
+      unit: 'Kg',
+    ),
+    ProdukModel(
+      id: 'SKU-002',
+      image: 'https://picsum.org/id/61665491/800/600.jpg',
+      name: 'Jeruk Santang',
+      price: 30000,
+      unit: 'Kg',
+    ),
+    ProdukModel(
+      id: 'SKU-003',
+      image: 'https://picsum.org/id/1000571532/800/600.jpg',
+      name: 'Tomat',
+      price: 1000,
+      unit: 'Ons',
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
+    final cart = context.watch<CartProvider>();
     return Scaffold(
-      appBar: AppBar(title: Text('Kasir')),
+      appBar: AppBar(
+        title: Text('Kasir'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => ProductPage()),
+                );
+              },
+              icon: Icon(LucideIcons.package),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -42,7 +87,11 @@ class _KasirPageState extends State<KasirPage> {
                 childAspectRatio: 3 / 4,
               ),
               itemBuilder: (context, index) {
-                return KartuProduk();
+                final product = products[index];
+                return KartuProduk(
+                  data: product,
+                  quantity: cart.productQty(product.id),
+                );
               },
             ),
           ),
@@ -73,12 +122,15 @@ class _KasirPageState extends State<KasirPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        RegulerText.semiBold('3 Item', color: AppColors.white),
+                        RegulerText.semiBold(
+                          '${cart.items.length} Item',
+                          color: AppColors.white,
+                        ),
                         RegulerText.semiBold(
                           NumberFormat.currency(
                             locale: 'id',
                             symbol: 'Rp',
-                          ).format(50000),
+                          ).format(cart.totalPrice),
                           color: AppColors.white,
                         ),
                       ],
