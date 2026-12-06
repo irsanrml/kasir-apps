@@ -10,7 +10,7 @@ class CartProvider with ChangeNotifier {
     final existingProduct = product(item.id);
 
     if (existingProduct != null) {
-      item.quantity = item.quantity + 1;
+      existingProduct.quantity++;
     } else {
       item.quantity = 1;
       _items.add(item);

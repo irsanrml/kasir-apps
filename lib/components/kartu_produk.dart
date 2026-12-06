@@ -41,9 +41,7 @@ class KartuProduk extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadiusGeometry.circular(10),
-                child: Image.network(
-                  'https://picsum.org/id/1001158676/800/600.jpg',
-                ),
+                child: Image.network(data.image, fit: BoxFit.cover),
               ),
             ),
           ),
@@ -59,7 +57,7 @@ class KartuProduk extends StatelessWidget {
             text:
                 '${NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0).format(data.price)}/${data.unit}',
           ),
-          QuantitySelector(),
+          QuantitySelector(data: data),
         ],
       ),
     );
