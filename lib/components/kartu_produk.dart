@@ -1,9 +1,9 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tugas5/colors.dart';
 import 'package:tugas5/components/qty_selector.dart';
 import 'package:tugas5/components/reguler_text.dart';
 import 'package:tugas5/components/subtitle_text.dart';
+import 'package:tugas5/extensions/currency_extension.dart';
 import 'package:tugas5/model/produk_model.dart';
 
 class KartuProduk extends StatelessWidget {
@@ -53,10 +53,7 @@ class KartuProduk extends StatelessWidget {
             textAlign: TextAlign.start,
           ),
           SizedBox(height: 2),
-          SubtitleText(
-            text:
-                '${NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0).format(data.price)}/${data.unit}',
-          ),
+          SubtitleText(text: '${data.price.currency}/${data.unit}'),
           QuantitySelector(data: data),
         ],
       ),

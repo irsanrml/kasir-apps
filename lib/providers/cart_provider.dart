@@ -1,34 +1,44 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tugas5/model/produk_model.dart';
+import 'package:tugas5/model/cart_item_model.dart';
 
 class CartProvider with ChangeNotifier {
-  final List<ProdukModel> _items = [];
+  final List<CartItemModel> _items = [];
+  final int _tax = 11;
 
-  List<ProdukModel> get items => _items;
+  int get tax => _tax;
 
-  void addToCart(ProdukModel item) {
-    final existingProduct = product(item.id);
+  List<CartItemModel> get items => _items;
 
-    if (existingProduct != null) {
-      existingProduct.quantity++;
+  void addToCart(CartItemModel item) {
+    final index = _items.indexWhere((existing) => existing.id == item.id);
+    if (index >= 0) {
+      _items[index].quantity += item.quantity > 0 ? item.quantity : 1;
     } else {
-      item.quantity = 1;
       _items.add(item);
     }
     notifyListeners();
+    return;
   }
 
-  void removeFromCart(ProdukModel item) {
-    final existingProduct = product(item.id);
-    if (existingProduct != null && item.quantity > 1) {
-      item.quantity = item.quantity - 1;
-    } else {
-      _items.remove(item);
+  void incrementProduct(String id) {
+    final index = _items.indexWhere((item) => item.id == id);
+    if (index >= 0) {
+      _items[index].quantity++;
     }
     notifyListeners();
   }
 
-  ProdukModel? product(String id) {
+  void removeFromCart(String id) {
+    final existingProduct = product(id);
+    if (existingProduct != null && existingProduct.quantity > 1) {
+      existingProduct.quantity--;
+    } else {
+      _items.remove(existingProduct);
+    }
+    notifyListeners();
+  }
+
+  CartItemModel? product(String id) {
     return _items.where((item) => item.id == id).firstOrNull;
   }
 
@@ -42,11 +52,38 @@ class CartProvider with ChangeNotifier {
     }
   }
 
-  double get totalPrice {
+  double get totalAmount {
+    double total = 0.0;
+
+    for (var item in _items) {
+      total += item.price * item.quantity;
+    }
+    return total;
+  }
+
+  double get subtotalPrice {
     double total = 0;
 
     for (var item in _items) {
-      total = total + (item.price * item.quantity);
+      total = total + item.total;
+    }
+    return total;
+  }
+
+  double get pajak {
+    return subtotalPrice * (_tax / 100);
+  }
+
+  double get totalPrice {
+    final discount = 0;
+    return subtotalPrice + pajak - discount;
+  }
+
+  double get totalQty {
+    double total = 0;
+
+    for (var item in _items) {
+      total = total + item.quantity;
     }
     return total;
   }

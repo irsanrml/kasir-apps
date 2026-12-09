@@ -1,18 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tugas5/colors.dart';
+import 'package:tugas5/components/components.dart';
 import 'package:tugas5/pages/login.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-class ProfilePage extends StatefulWidget {
+class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
-  @override
-  State<ProfilePage> createState() => _ProfilePageState();
-}
-
-class _ProfilePageState extends State<ProfilePage> {
-  Widget buildTile({required String label, String? tambahanText}) {
+  Widget buildTile({required String label}) {
     return InkWell(
       onTap: () {},
       child: Padding(
@@ -21,26 +17,9 @@ class _ProfilePageState extends State<ProfilePage> {
           spacing: 12,
           children: [
             Expanded(
-              child: Text(
-                label,
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.black,
-                ),
-              ),
+              child: SubtitleText(text: label, weight: FontWeight.w500),
             ),
-
-            if (tambahanText != null)
-              Text(
-                tambahanText,
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  color: AppColors.black,
-                ),
-              )
-            else
-              const Icon(LucideIcons.chevronRight),
+            Icon(LucideIcons.chevronRight),
           ],
         ),
       ),
@@ -79,15 +58,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                   ),
                 ),
-                Text(
-                  'Irsan Ramli',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.poppins(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                    color: AppColors.primary,
-                  ),
-                ),
+                SubtitleText(text: 'Irsan Ramli', textAlign: TextAlign.center),
               ],
             ),
             Column(
@@ -100,10 +71,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 Divider(height: 1, color: AppColors.secondary),
                 buildTile(label: 'Informasi Aplikasi'),
                 Divider(height: 1, color: AppColors.secondary),
-                buildTile(
-                  label: 'Layanan Pelanggan',
-                  tambahanText: '08529260088',
-                ),
+                buildTile(label: 'Layanan Pelanggan'),
               ],
             ),
             ElevatedButton(
@@ -117,14 +85,12 @@ class _ProfilePageState extends State<ProfilePage> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.danger,
               ),
-              child: Text(
-                'Keluar',
-                style: GoogleFonts.poppins(
-                  //fontWeight: FontWeight.normal,
-                  fontSize: 14,
-                  color: Colors.white,
-                ),
-              ),
+              child: Text('Keluar'),
+            ),
+            RegulerText(
+              text: 'Versi 1.0.0',
+              textAlign: TextAlign.center,
+              color: AppColors.secondary,
             ),
           ],
         ),

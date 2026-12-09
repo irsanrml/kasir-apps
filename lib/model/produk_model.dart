@@ -1,3 +1,5 @@
+import 'package:tugas5/model/cart_item_model.dart';
+
 class ProdukModel {
   new({
     required this.id,
@@ -5,7 +7,6 @@ class ProdukModel {
     required this.name,
     required this.price,
     required this.unit,
-    this.quantity = 0,
   });
 
   final String id;
@@ -13,5 +14,15 @@ class ProdukModel {
   final String name;
   final double price;
   final String unit;
-  double quantity;
+
+  CartItemModel toCart() {
+    return CartItemModel(
+      id: id,
+      name: name,
+      image: image,
+      price: price,
+      quantity: 1,
+      unit: unit,
+    );
+  }
 }

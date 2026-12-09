@@ -1,7 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:tugas5/colors.dart';
+import 'package:tugas5/components/components.dart';
+import 'package:tugas5/extensions/theme_extension.dart';
 import 'package:tugas5/pages/homepage.dart';
 import 'package:tugas5/pages/register.dart';
 
@@ -26,12 +27,6 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _obsecurePass() {
-    setState(() {
-      obsecure = !obsecure;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -39,51 +34,37 @@ class _LoginPageState extends State<LoginPage> {
       child: Scaffold(
         body: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.all(24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 4,
+              spacing: 16,
               children: [
-                Text(
-                  'Selamat Datang',
-                  style: GoogleFonts.poppins(
-                    fontSize: 24,
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.left,
-                ),
-                Text(
-                  'Hi, Silakan masuk untuk melanjutkan',
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    color: AppColors.primary,
-                  ),
-                  textAlign: TextAlign.left,
-                ),
-                SizedBox(height: 12),
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 4,
                   children: [
-                    SizedBox(
-                      width: 200,
-                      height: 200,
-                      child: Image.asset(
-                        'assets/images/login.png',
-                        fit: BoxFit.cover,
-                      ),
+                    HeadingText(
+                      text: 'Selamat Datang',
+                      color: AppColors.primary,
                     ),
+                    RegulerText(text: 'Hi, Silakan masuk untuk melanjutkan'),
                   ],
                 ),
-                SizedBox(height: 12),
-                TextFormField(
-                  controller: emailController,
-                  decoration: InputDecoration(
-                    hintText: 'Email',
-                    hintStyle: GoogleFonts.poppins(
-                      fontSize: 14,
-                      color: AppColors.secondary,
-                    ),
+                SizedBox(height: 24),
+                SizedBox(
+                  height: 165,
+                  child: Image.asset(
+                    'assets/images/login.png',
+                    fit: BoxFit.contain,
                   ),
+                ),
+
+                SizedBox(height: 24),
+                RegulerFormInput(
+                  controller: emailController,
+
+                  hintText: 'Email',
+                  keyboardType: TextInputType.emailAddress,
                   validator: (value) {
                     if (value != null) {
                       if (value.isEmpty) {
@@ -94,28 +75,11 @@ class _LoginPageState extends State<LoginPage> {
                     }
                     return null;
                   },
-                  onChanged: (value) {
-                    setState(() {});
-                  },
                 ),
-                SizedBox(height: 12),
-                TextFormField(
+
+                PasswordFormInput(
                   controller: passwordController,
-                  decoration: InputDecoration(
-                    hintText: 'Password',
-                    hintStyle: GoogleFonts.poppins(
-                      fontSize: 14,
-                      color: AppColors.secondary,
-                    ),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        obsecure ? Icons.visibility : Icons.visibility_off,
-                      ),
-                      onPressed: _obsecurePass,
-                    ),
-                  ),
-                  obscureText: obsecure,
-                  keyboardType: TextInputType.visiblePassword,
+                  hintText: 'Password',
                   validator: (value) {
                     if (value != null) {
                       if (value.isEmpty) {
@@ -132,10 +96,7 @@ class _LoginPageState extends State<LoginPage> {
                   children: [
                     GestureDetector(
                       onTap: () {},
-                      child: Text(
-                        'Lupa Password?',
-                        style: GoogleFonts.poppins(fontSize: 14),
-                      ),
+                      child: Text('Lupa Password?'),
                     ),
                   ],
                 ),
@@ -149,17 +110,14 @@ class _LoginPageState extends State<LoginPage> {
                       );
                     }
                   },
-                  child: Text(
-                    'Masuk',
-                    style: GoogleFonts.poppins(fontSize: 14),
-                  ),
+                  child: Text('Masuk'),
                 ),
                 Padding(padding: EdgeInsets.symmetric(vertical: 40)),
                 RichText(
                   textAlign: TextAlign.center,
                   text: TextSpan(
                     text: 'Belum punya akun? ',
-                    style: GoogleFonts.poppins(fontSize: 14),
+                    style: context.theme.textTheme.bodyMedium,
                     children: [
                       TextSpan(
                         text: 'Daftar',

@@ -10,6 +10,7 @@
 .history
 .svn/
 .swiftpm/
+.windows.old/
 migrate_working_dir/
 ss tugas5.png
 
