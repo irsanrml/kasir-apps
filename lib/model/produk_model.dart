@@ -25,4 +25,24 @@ class ProdukModel {
       unit: unit,
     );
   }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'image': image,
+      'name': name,
+      'price': price,
+      'unit': unit,
+    };
+  }
+
+  ProdukModel fromMap(Map<String, dynamic> json) {
+    return ProdukModel(
+      id: json['id'],
+      image: json['image'],
+      name: json['name'],
+      price: json['price'],
+      unit: json['unit'],
+    );
+  }
 }
