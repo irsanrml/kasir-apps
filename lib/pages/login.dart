@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tugas5/colors.dart';
 import 'package:tugas5/components/components.dart';
 import 'package:tugas5/extensions/theme_extension.dart';
-import 'package:tugas5/pages/homepage.dart';
+import 'package:tugas5/pages/main.dart';
 import 'package:tugas5/pages/register.dart';
 
 class LoginPage extends StatefulWidget {

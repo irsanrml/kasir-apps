@@ -1,61 +1,51 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tugas5/pages/kasir.dart';
-import 'package:tugas5/pages/riwayat.dart';
-import 'package:tugas5/home.dart';
-import 'package:tugas5/pages/profile.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:tugas5/colors.dart';
+import 'package:tugas5/components/components.dart';
 
-class MainPage extends StatefulWidget {
-  const MainPage({super.key});
+part 'sections/matric_home_section.dart';
+part 'sections/oder_home_section.dart';
+part 'sections/quick_home_section.dart';
+part 'sections/stock_home_section.dart';
+part 'sections/today_home_section.dart';
 
-  @override
-  State<MainPage> createState() => _MainPageState();
-}
-
-class _MainPageState extends State<MainPage> {
-  int currentIndex = 0;
-
-  Widget get pages {
-    switch (currentIndex) {
-      case 0:
-        return HomePage();
-      case 1:
-        return KasirPage();
-      case 2:
-        return RiwayatPage();
-      case 3:
-        return ProfilePage();
-      default:
-        return HomePage();
-    }
-  }
+class HomePage extends StatelessWidget {
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: pages,
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: currentIndex,
-        onTap: (value) {
-          setState(() {
-            currentIndex = value;
-          });
-        },
-        items: [
-          BottomNavigationBarItem(icon: Icon(LucideIcons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(LucideIcons.scanLine),
-            label: 'Kasir',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(LucideIcons.scrollText),
-            label: 'Riwayat',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(LucideIcons.user),
-            label: 'Profile',
+      appBar: AppBar(
+        title: Row(
+          spacing: 12,
+          children: [
+            CircleAvatar(
+              foregroundImage: AssetImage('assets/images/profile.png'),
+            ),
+            RegulerText.semiBold('Hi, Irsan!'),
+          ],
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: IconButton(onPressed: () {}, icon: Icon(LucideIcons.bell)),
           ),
         ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 16,
+          children: [
+            _MatricHomeSection(),
+            _QuickHomeSection(),
+            RegulerText.semiBold('OPERASIONAL TOKO'),
+            _TodayHomeSection(),
+            _StockHomeSection(),
+            _OrderHomeSection(),
+          ],
+        ),
       ),
     );
   }

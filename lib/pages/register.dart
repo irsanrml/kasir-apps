@@ -2,8 +2,9 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:tugas5/colors.dart';
-import 'package:tugas5/pages/homepage.dart';
+import 'package:tugas5/components/components.dart';
 import 'package:tugas5/pages/login.dart';
+import 'package:tugas5/pages/main.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -14,12 +15,12 @@ class RegisterPage extends StatefulWidget {
 
 class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
+
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
   bool isAccept = false;
-  bool obscure = true;
 
   @override
   void dispose() {
@@ -31,11 +32,11 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: _formKey,
-      child: Scaffold(
-        appBar: AppBar(title: Text('Daftar')),
-        body: Center(
+    return Scaffold(
+      appBar: AppBar(title: const Text('Daftar')),
+      body: Form(
+        key: _formKey,
+        child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24.0),
             child: Column(
@@ -46,185 +47,169 @@ class _RegisterPageState extends State<RegisterPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 4,
                   children: [
-                    Text(
-                      'Selamat Datang',
-                      style: GoogleFonts.poppins(
-                        fontSize: 24,
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.left,
+                    HeadingText(
+                      text: 'Selamat Datang',
+                      color: AppColors.primary,
                     ),
-                    Text(
-                      'Hi, buat akun baru',
-                      style: GoogleFonts.poppins(
-                        fontSize: 16,
-                        color: AppColors.primary,
-                      ),
-                      textAlign: TextAlign.left,
+                    RegulerText(
+                      text: 'Hi, Silahkan daftar akun terlebih dahulu',
                     ),
-                    SizedBox(height: 12),
-                    Column(
-                      children: [
-                        SizedBox(
-                          width: 200,
-                          height: 200,
-                          child: Image.asset(
-                            'assets/images/register.png',
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        SizedBox(height: 12),
-                        TextFormField(
-                          controller: nameController,
-                          decoration: InputDecoration(
-                            hintText: 'Nama',
-                            hintStyle: GoogleFonts.poppins(
-                              fontSize: 14,
-                              color: AppColors.secondary,
-                            ),
-                          ),
-                          validator: (value) {
-                            if (value != null) {
-                              if (value.isEmpty) {
-                                return 'Nama tidak boleh kosong!';
-                              } else if (value.length < 3) {
-                                return 'Nama minimal 3 karakter';
-                              }
-                            }
+                  ],
+                ),
 
-                            return null;
-                          },
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 12),
-                    TextFormField(
-                      controller: emailController,
-                      decoration: InputDecoration(
-                        hintText: 'Email',
-                        hintStyle: GoogleFonts.poppins(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value?.isEmpty == true) {
-                          return 'Email tidak boleh kosong';
-                        }
-                        return null;
-                      },
+                const SizedBox(height: 24),
+
+                SizedBox(
+                  height: 165,
+                  child: Image.asset(
+                    'assets/images/register.png',
+                    fit: BoxFit.contain,
+                  ),
+                ),
+
+                const SizedBox(height: 24),
+
+                RegulerFormInput(
+                  controller: nameController,
+                  hintText: 'Nama',
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Nama tidak boleh kosong!';
+                    } else if (value.trim().length < 3) {
+                      return 'Nama minimal 3 karakter!';
+                    }
+                    return null;
+                  },
+                ),
+
+                RegulerFormInput(
+                  controller: emailController,
+                  hintText: 'Email',
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Email tidak boleh kosong!';
+                    } else if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                        .hasMatch(value.trim())) {
+                      return 'Format email tidak valid!';
+                    }
+                    return null;
+                  },
+                ),
+
+                PasswordFormInput(
+                  controller: passwordController,
+                  hintText: 'Password',
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Password tidak boleh kosong!';
+                    } else if (value.length < 6) {
+                      return 'Password minimal 6 karakter!';
+                    }
+                    return null;
+                  },
+                ),
+
+                Row(
+                  spacing: 8,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Checkbox(
+                      value: isAccept,
                       onChanged: (value) {
-                        setState(() {});
+                        setState(() {
+                          isAccept = value ?? false;
+                        });
                       },
                     ),
-                    SizedBox(height: 12),
-                    TextFormField(
-                      obscureText: obscure,
-                      controller: passwordController,
-                      decoration: InputDecoration(
-                        hintText: 'Password',
-                        hintStyle: GoogleFonts.poppins(
-                          fontSize: 14,
-                          color: Colors.grey,
-                        ),
-                        suffixIcon: const Icon(
-                          Icons.keyboard_arrow_down,
-                          color: AppColors.secondary,
-                        ),
-                      ),
 
-                      // onChanged: (value) {
-                      //  setState(() {});
-                      //  },
-                    ),
-                    Row(
-                      spacing: 8,
-                      children: [
-                        Checkbox(
-                          value: isAccept,
-                          onChanged: (value) {
-                            setState(() {
-                              isAccept = !isAccept;
-                            });
-                          },
-                        ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsetsGeometry.only(top: 12.0),
-                            child: RichText(
-                              text: TextSpan(
-                                style: GoogleFonts.poppins(
-                                  fontSize: 14,
-                                  color: AppColors.black,
-                                ),
-                                children: [
-                                  const TextSpan(
-                                    text: 'Dengan menekan daftar anda setuju dengan ',
-                                  ),
-                                  TextSpan(
-                                    text: 'Syarat dan Kebijakan',
-                                    style: const TextStyle(
-                                      color: AppColors.primary,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                    recognizer: TapGestureRecognizer()
-                                      ..onTap = () {},
-                                  ),
-                                  const TextSpan(text: ' kami'),
-                                ],
+                    Expanded(
+                      child: RichText(
+                        text: TextSpan(
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            color: AppColors.black,
+                          ),
+                          children: [
+                            const TextSpan(
+                              text: 'Dengan menekan daftar anda setuju dengan ',
+                            ),
+
+                            TextSpan(
+                              text: 'Syarat dan Kebijakan',
+                              style: TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w600,
                               ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  // Aksi membuka syarat dan kebijakan
+                                },
                             ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          if (_formKey.currentState?.validate() == true) {
-                            Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(builder: (_) => MainPage()),
-                              (_) => false,
-                            );
-                          }
-                        },
-                        child: Text(
-                          'Daftar',
-                          style: GoogleFonts.poppins(fontSize: 14),
-                        ),
-                      ),
-                    ),
 
-                    Padding(padding: EdgeInsets.symmetric(vertical: 40)),
-                    RichText(
-                      textAlign: TextAlign.center,
-                      text: TextSpan(
-                        text: 'Sudah punya akun? ',
-                        style: GoogleFonts.poppins(fontSize: 14),
-                        children: [
-                          TextSpan(
-                            text: 'Masuk',
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => LoginPage(),
-                                  ),
-                                );
-                              },
-                            style: TextStyle(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
+                            const TextSpan(text: ' kami'),
+                          ],
+                        ),
                       ),
                     ),
                   ],
+                ),
+
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        if (!isAccept) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Silakan setujui Syarat dan Kebijakan terlebih dahulu!',
+                              ),
+                            ),
+                          );
+                          return;
+                        }
+
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (_) => MainPage()),
+                          (_) => false,
+                        );
+                      }
+                    },
+                    child: const Text('Daftar'),
+                  ),
+                ),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 40),
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      text: 'Sudah punya akun? ',
+                      style: GoogleFonts.poppins(
+                        fontSize: 14,
+                        color: AppColors.black,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: 'Masuk',
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => LoginPage()),
+                              );
+                            },
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
