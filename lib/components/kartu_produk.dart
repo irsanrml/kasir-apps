@@ -12,11 +12,13 @@ class KartuProduk extends StatelessWidget {
     this.isProductPage = false,
     required this.data,
     this.quantity = 1,
+    required this.onRefresh,
   });
 
   final bool isProductPage;
   final ProdukModel data;
   final double quantity;
+  final VoidCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +56,7 @@ class KartuProduk extends StatelessWidget {
           ),
           SizedBox(height: 2),
           SubtitleText(text: '${data.price.currency}/${data.unit}'),
-          QuantitySelector(data: data),
+          QuantitySelector(data: data, onRefresh: () {  },),
         ],
       ),
     );

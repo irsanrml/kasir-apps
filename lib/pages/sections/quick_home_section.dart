@@ -46,7 +46,6 @@ class _QuickHomeSection extends StatelessWidget {
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              color: AppColors.primary,
               border: Border.all(color: AppColors.primary),
             ),
             child: Row(

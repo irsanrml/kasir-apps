@@ -6,6 +6,7 @@ import 'package:tugas5/colors.dart';
 import 'package:tugas5/components/kartu_produk.dart';
 import 'package:tugas5/components/reguler_form_input.dart';
 import 'package:tugas5/components/reguler_text.dart';
+import 'package:tugas5/helpers/database_helper.dart';
 import 'package:tugas5/model/produk_model.dart';
 import 'package:tugas5/pages/checkoutpages.dart';
 import 'package:tugas5/pages/product.dart';
@@ -23,21 +24,24 @@ class _KasirPageState extends State<KasirPage> {
 
   final List<ProdukModel> products = [
     ProdukModel(
-      id: 'SKU-001',
+      id: 1,
+      productId:'SKU-001',
       image: 'https://picsum.org/id/1001158676/800/600.jpg',
       name: 'Kentang Premium',
       price: 5000,
       unit: 'Kg',
     ),
     ProdukModel(
-      id: 'SKU-002',
+      id: 2,
+      productId:'SKU-002',
       image: 'https://picsum.org/id/61665491/800/600.jpg',
       name: 'Jeruk Santang',
       price: 30000,
       unit: 'Kg',
     ),
     ProdukModel(
-      id: 'SKU-003',
+      id: 3,
+      productId:'SKU-003',
       image: 'https://picsum.org/id/1000571532/800/600.jpg',
       name: 'Tomat',
       price: 1000,
@@ -77,7 +81,23 @@ class _KasirPageState extends State<KasirPage> {
             ),
           ),
           Expanded(
-            child: GridView.builder(
+            child: FutureBuilder(future: DatabaseHelper.instance.readProducts(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Center(child: CircularProgressIndicator());
+              }
+              final products = snapshot.data ?? [];
+              if (products.isEmpty) {
+                return Center(
+                  child: RegulerText(
+                    text: 'Data tidak ditemukan.',
+                    textAlign: TextAlign.center,
+                    ),
+                    );
+              
+            }
+
+            return GridView.builder(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 100),
               itemCount: products.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -91,8 +111,11 @@ class _KasirPageState extends State<KasirPage> {
                 return KartuProduk(
                   data: product,
                   quantity: cart.productQty(product.id),
+                  onRefresh: (){},
                 );
               },
+            );
+            },
             ),
           ),
         ],

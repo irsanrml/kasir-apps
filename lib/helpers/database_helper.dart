@@ -1,5 +1,6 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+import 'package:tugas5/model/produk_model.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._init();
@@ -41,8 +42,31 @@ class DatabaseHelper {
     ''');
   }
 
-  Future<List> getProducts() async {
+  Future<int> createProduct(ProdukModel product) async {
     final db = await database;
-    return db.query('products');
+    return await db.insert('products', product.toMap());
+  }
+
+  Future<List<ProdukModel>> readProducts() async {
+    final db = await database;
+
+    final List<Map<String, dynamic>> items = await db.query(
+      'products', orderBy: 'id DESC',
+    );
+
+    return List.generate(items.length, (index) => ProdukModel.fromMap(items[index]),
+    );
+  }
+  Future<int> updateProduct(ProdukModel product) async{
+    final db = await database;
+
+    return await db.update('products', product.toMap(), where: 'id = ?',
+    whereArgs: [product.id],
+    );
+  }
+  Future<int> deleteProduct(int id) async {
+    final db = await database;
+    
+    return await db.delete('products', where: 'id = ?', whereArgs: [id]);
   }
 }

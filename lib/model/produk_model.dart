@@ -2,14 +2,16 @@ import 'package:tugas5/model/cart_item_model.dart';
 
 class ProdukModel {
   new({
-    required this.id,
-    required this.image,
+    this.id = 0,
+    this.productId = 'SKU-000',
+    this.image = '',
     required this.name,
     required this.price,
     required this.unit,
   });
 
-  final String id;
+  final int id;
+  final String productId;
   final String image;
   final String name;
   final double price;
@@ -18,6 +20,7 @@ class ProdukModel {
   CartItemModel toCart() {
     return CartItemModel(
       id: id,
+      productId: productId,
       name: name,
       image: image,
       price: price,
@@ -28,7 +31,8 @@ class ProdukModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
+      if (id != 0) 'id':id,
+      'product_id':id !=0 ? 'SKU-00$id' : productId,
       'image': image,
       'name': name,
       'price': price,
@@ -36,9 +40,10 @@ class ProdukModel {
     };
   }
 
-  ProdukModel fromMap(Map<String, dynamic> json) {
+  static ProdukModel fromMap(Map<String, dynamic> json) {
     return ProdukModel(
       id: json['id'],
+      productId: json['product_id'],
       image: json['image'],
       name: json['name'],
       price: json['price'],

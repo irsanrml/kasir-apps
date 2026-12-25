@@ -3,16 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tugas5/colors.dart';
 import 'package:tugas5/components/components.dart';
-//import 'package:tugas5/model/cart_item_model.dart';
+import 'package:tugas5/components/product_delete_confirm.dart';
 import 'package:tugas5/model/produk_model.dart';
 import 'package:tugas5/providers/cart_provider.dart';
 
+
 class QuantitySelector extends StatelessWidget {
-  const QuantitySelector({super.key, required this.data});
+  const QuantitySelector({super.key, required this.data, required this.onRefresh});
 
   final ProdukModel data;
-
-  Null get toCart => null;
+  final VoidCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -30,11 +30,16 @@ class QuantitySelector extends StatelessWidget {
         children: [
           // Tombol Minus
           IconButton(
-            onPressed: quantity > 0
-                ? () {
-                    context.read<CartProvider>().removeFromCart(data.id);
-                  }
-                : null,
+            onPressed: () async {
+              await showModalBottomSheet(context: context, 
+              isScrollControlled:true,
+              builder: (context) {
+                return ProductDeleteConfirm (id: data.id);
+                  },
+              );
+
+              onRefresh.call();
+            },
             icon: const Icon(LucideIcons.minus, color: Colors.white, size: 20),
           ),
           RegulerText.semiBold(

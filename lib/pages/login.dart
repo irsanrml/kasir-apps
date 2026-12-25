@@ -123,10 +123,9 @@ class _LoginPageState extends State<LoginPage> {
                         text: 'Daftar',
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                            Navigator.pushAndRemoveUntil(
+                            Navigator.push(
                               context,
                               MaterialPageRoute(builder: (_) => RegisterPage()),
-                              (_) => false,
                             );
                           },
                         style: TextStyle(
